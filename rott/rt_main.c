@@ -147,7 +147,11 @@ extern void RecordDemoQuery ( void );
 
 SDL_Window *VL_GetVideoWindow (void);
 
+#ifdef __ANDROID__
+int main_mobile (int argc, char *argv[])
+#else
 int main (int argc, char *argv[])
+#endif
 {
     extern char *BATTMAPS, *ROTTMAPS;
 	_argc = argc;

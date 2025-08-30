@@ -121,7 +121,10 @@ void GraphicsMode ( void )
 	                          iGLOBAL_SCREENWIDTH, iGLOBAL_SCREENHEIGHT,
 	                          flags);
 	SDL_SetWindowMinimumSize(screen, iGLOBAL_SCREENWIDTH, iGLOBAL_SCREENHEIGHT);
+
+#ifndef __ANDROID__
 	SDL_SetWindowTitle(screen, PACKAGE_STRING);
+#endif
 
 	renderer = SDL_CreateRenderer(screen, -1, SDL_RENDERER_PRESENTVSYNC);
 	if (!renderer)

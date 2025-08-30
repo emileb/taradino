@@ -122,7 +122,13 @@ char *GetPrefDir (void)
         char *result;
 
 #ifndef _WIN32
+
+#ifdef __ANDROID__
+        result = SDL_malloc(512);
+        snprintf (result, 512, "%s/tardino/", getenv ("USER_FILES"));
+#else
         result = SDL_GetPrefPath("", PACKAGE_TARNAME);
+#endif
         if (result != NULL)
         {
             dir = M_StringDuplicate(result);
@@ -280,6 +286,8 @@ static void BuildDataDirList(void)
     // executable directory
     AddDataDir(GetExeDir());
 
+
+    AddDataDir("/[internal]/OpenTouch/Alpha/ROTT/darkwar");
 #ifdef DATADIR
     // build-time data directory
     AddDataDir(DATADIR);

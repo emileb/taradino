@@ -497,4 +497,9 @@ enum    {
 #define FL_TRANSLUCENT          0x2000000
 #define FL_HEIGHTFLIPPABLE      0x40000000
 
+#ifdef __ANDROID__
+#define S_IREAD S_IRUSR
+#define S_IWRITE S_IWUSR
+#endif
+
 #endif
